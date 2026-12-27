@@ -81,7 +81,7 @@ export const GENERATED_PRODUCTS = DEPARTMENTS.flatMap((department, departmentInd
       specs:[{label:"Department",value:department.name},{label:"Subcategory",value:subcategory},{label:"Material study",value:material},{label:"Design feature",value:department.features[modelIndex % department.features.length]},{label:"Sample tier",value:attributes.tier}],
       dimensions:["18 × 12 × 5 cm","24 × 18 × 8 cm","32 × 22 × 10 cm"][modelIndex % 3],
       weight:["180 g","420 g","780 g"][modelIndex % 3],
-      subcategory,attributes,createdAt:new Date(Date.UTC(2025 + Math.floor(modelIndex / 12), (departmentIndex + modelIndex) % 12, 1 + (modelIndex * 3) % 27)).toISOString(),
+      attributes,createdAt:new Date(Date.UTC(2025 + Math.floor(modelIndex / 12), (departmentIndex + modelIndex) % 12, 1 + (modelIndex * 3) % 27)).toISOString(),
       demoAvailability:attributes.demoAvailability
     }
   })
