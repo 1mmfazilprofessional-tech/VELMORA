@@ -75,3 +75,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .catalogue-pagination span{font-size:10px;color:#6b6861}
 .variant-availability{font-size:9px;color:#777;margin:8px 0 15px}
 @media(max-width:760px){.department-landing{min-height:150px}.department-landing>div{padding:18px}.subcategory-pills{margin-right:-5%;padding-right:5%}}
+
+.modal-image:has(.velmora-spatial){min-height:780px;align-self:start}
+.modal-image:has(.velmora-spatial) .velmora-spatial{margin:0;min-height:760px;padding:24px}
+.modal-image:has(.velmora-spatial) .spatial-stage{height:390px}
+.modal-image:has(.velmora-spatial) .viewer-mode-tabs{position:sticky;left:auto;bottom:auto;transform:none;width:max-content;margin:12px auto 0}
+@media(max-width:760px){.modal-image:has(.velmora-spatial){min-height:700px}.modal-image:has(.velmora-spatial) .velmora-spatial{min-height:680px;padding:14px}.modal-image:has(.velmora-spatial) .spatial-stage{height:310px}}
