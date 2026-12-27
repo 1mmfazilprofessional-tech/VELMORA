@@ -65,6 +65,17 @@ function productModel(category:string,name:string,color:string) {
   else{box(1.15,.18,.95,leather,[0,.05,0],.1);box(1.15,.8,.16,body,[0,.52,-.38],.08);for(const x of [-.48,.48])for(const z of [-.34,.34])box(.09,.58,.09,metal,[x,-.3,z],.025)}
  } else if(/lighting|lamp/.test(k)){
   cyl(.46,.14,metal,[0,-.68,0]);cyl(.055,1.0,metal,[0,-.12,0]);add(new THREE.ConeGeometry(.5,.62,48,1,true),body,[0,.62,0]);add(new THREE.SphereGeometry(.18,24,16),white,[0,.29,0])
+ } else if(/fashion|shirt|jacket|dress|garment|coat|apparel|clothing|overshirt/.test(k)){
+  const torso=new THREE.Shape();torso.moveTo(-.42,.68);torso.lineTo(-.72,.5);torso.lineTo(-.55,.12);torso.lineTo(-.48,.2);torso.lineTo(-.42,-.68);torso.lineTo(.42,-.68);torso.lineTo(.48,.2);torso.lineTo(.55,.12);torso.lineTo(.72,.5);torso.lineTo(.42,.68);torso.lineTo(.22,.48);torso.lineTo(-.22,.48);torso.closePath()
+  add(new THREE.ExtrudeGeometry(torso,{depth:.16,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.035,bevelThickness:.035}),leather,[0,0,-.08])
+  box(.13,.22,.19,metal,[0,.62,0],.04)
+  for(let i=0;i<5;i++)add(new THREE.SphereGeometry(.025,12,8),metal,[0,.32-i*.18,.105])
+  box(.11,.76,.15,body,[-.6,.05,0],.05);box(.11,.76,.15,body,[.6,.05,0],.05)
+  if(/dress/.test(k))add(new THREE.ConeGeometry(.72,.85,4),leather,[0,-.95,0],[0,Math.PI/4,0])
+ } else if(/sunglasses|eyewear|glasses/.test(k)){
+  for(const x of [-.42,.42]){torus(.31,.045,metal,[x,0,0]);add(new THREE.CircleGeometry(.25,32),glass,[x,0,.01])}
+  tube([new THREE.Vector3(-.1,.04,0),new THREE.Vector3(0,.11,0),new THREE.Vector3(.1,.04,0)],.04,metal)
+  for(const x of [-.75,.75])tube([new THREE.Vector3(x,0,0),new THREE.Vector3(x*1.2,-.04,-.65)],.035,dark)
  } else if(/speaker/.test(k)){
   box(.9,1.25,.55,leather,[0,0,0],.15);for(const y of [-.3,.25]){add(new THREE.CircleGeometry(y<0?.19:.27,48),dark,[0,y,.29]);torus(y<0?.19:.27,.025,metal,[0,y,.3])}
  } else if(/jewellery|jewelry|ring|watch/.test(k)){
@@ -138,7 +149,8 @@ export default function Product3DViewer({category,name,color='#c9a66b'}:Props){
   const animate=()=>{if(disposed)return;frame=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)};animate()
   sceneRef.current={renderer,controls,camera,scene,model};setReady(true)
   return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();controls.dispose();renderer.dispose();renderer.domElement.remove();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const m=o.material;if(Array.isArray(m))m.forEach(x=>x.dispose());else m.dispose()}});sceneRef.current=null}
- },[category,name,color,environment,lighting,autoRotate])
+ },[category,name,color,environment])
+ useEffect(()=>{const current=sceneRef.current;if(!current)return;current.controls.autoRotate=autoRotate;current.scene.children.forEach(o=>{if(o instanceof THREE.HemisphereLight)o.intensity=lighting?1.65:.5;if(o instanceof THREE.DirectionalLight)o.intensity=o.position.x<0?(lighting?3.2:.7):(lighting?.8:.25)})},[autoRotate,lighting])
  const reset=()=>{const s=sceneRef.current;if(!s)return;s.camera.position.set(4,2.5,5.8);s.controls.target.set(0,0,0);s.controls.update()}
  const fullscreen=()=>{const el=host.current;if(!el)return;if(!document.fullscreenElement)el.requestFullscreen?.().then(()=>setFull(true)).catch(()=>{});else document.exitFullscreen?.().then(()=>setFull(false)).catch(()=>{})}
  return <section className="velmora-spatial" aria-label="Interactive outdoor product showroom">
