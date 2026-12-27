@@ -59,3 +59,7 @@ GitHub Actions runs dependency installation and the TypeScript/Vite production b
 6. Add automated browser interaction tests and production monitoring.
 
 These integrations are deliberately outside the current presentation scope.
+
+## Validation status
+
+GitHub Actions production build and TypeScript check: see the latest `VELMORA quality gate` workflow run. Visual browser QA, assistive-technology testing, real-device testing and live 3D asset validation remain separate acceptance activities and must not be inferred from a successful compilation.
