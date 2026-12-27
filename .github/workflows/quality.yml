@@ -1,4 +1,4 @@
-name: VELMORA quality gate
+name: VELMORA Infinity quality gate
 
 on:
   push:
@@ -18,5 +18,5 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Type-check and production build
-        run: npm run build
+      - name: Catalogue integrity, TypeScript and production build
+        run: npm run check
