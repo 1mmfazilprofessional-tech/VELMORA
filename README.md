@@ -1,35 +1,61 @@
 # VELMORA — Discover Beyond the Ordinary
 
-VELMORA is an AI-enhanced immersive commerce presentation concept. It is a client-facing demonstration, not a live store.
+**VELMORA OMEGA INFINITY** is an AI-native, immersive commerce presentation concept. It is designed as a client-facing experience showcase—not a live store.
 
-## Current scope
-- Curated demonstration catalog with category filters, price range and sorting
-- Product quick-view showroom with illustrative specifications and variant color study
-- Search across product names, brands, categories and features
-- Demo wishlist, comparison list and cart interactions
-- Rule-based product discovery guide, clearly labelled as a demonstration
-- Editorial homepage, responsive layouts and reduced-motion support
-- INR sample prices; all product ratings, reviews and prices are illustrative
+## Experience scope
 
-## Not included by design
-No authentication, payment processing, order creation, shipping, live inventory or customer-data backend.
+- Premium editorial brand system: warm ivory, deep charcoal, burgundy, champagne and blue accents.
+- Responsive homepage, category discovery and curated catalogue across fashion, footwear, electronics, accessories, beauty, home and kids.
+- Structured demonstration product records with image galleries, sample specifications, variants, sizes and color finishes.
+- Search across product names, brands, categories and product attributes.
+- Combined category, price, brand, rating and color filtering; sorting and empty states.
+- Product showroom with multi-image gallery, image inspection/zoom, variant selection and detailed sample specifications.
+- Persistent browser wishlist, comparison selection and demonstration bag with quantity controls and sample totals.
+- Clearly labelled local rule-based discovery guide; it is not represented as live generative AI.
+- Interactive analytics showcase with synthetic, illustrative values only.
+- Client inquiry form that prepares an email in the visitor's own mail application. It does not transmit messages itself.
+- Keyboard focus states, responsive layouts and reduced-motion support.
+
+## Honest integration boundaries
+
+This is not a live commerce system. It intentionally excludes customer authentication, payment processing, order creation, shipping, seller payouts, live inventory and production customer data.
+
+No verified 3D product models are included in the repository. Product pages therefore use image-based galleries and explicitly disclose the absence of supplied 3D assets. Genuine GLB/GLTF viewers should only be enabled when suitable, licensed product models are added; fabricated geometry is not presented as product-accurate 3D.
+
+All prices, discounts, ratings, reviews, product specifications and analytics values are illustrative demonstration content, not verified commercial offers or customer evidence.
+
+## Technology
+
+- React 18
+- TypeScript
+- Vite
+- Lucide icons
+- CSS design system and responsive layouts
+- Browser localStorage for demo cart, wishlist and comparison state
 
 ## Run locally
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+## Production build
+
 ```bash
 npm run build
+npm run preview
 ```
 
-## Roadmap
-1. Add dedicated product and collection routes.
-2. Add richer comparison attributes and persistent browser state.
-3. Integrate genuine 3D models only when licensed/suitable assets are available, with accessible 2D fallbacks.
-4. Expand the analytics showcase using explicitly synthetic data.
-5. Add automated interaction and responsive QA.
+GitHub Actions runs dependency installation and the TypeScript/Vite production build for pushes and pull requests to `main`.
 
-The project must never represent scripted discovery as live generative AI or sample data as verified commercial information.
+## Future production work (only after client approval)
+
+1. Confirm brand, product catalogue, commercial content and licensed media.
+2. Add suitable GLB/GLTF assets and optimized product image sets.
+3. Connect a real AI service through a secure server-side integration if required.
+4. Design and implement the chosen commerce backend, authentication, inventory, order, tax, shipping and payment providers.
+5. Add privacy, security, legal, operational and accessibility reviews for the actual business.
+6. Add automated browser interaction tests and production monitoring.
+
+These integrations are deliberately outside the current presentation scope.
