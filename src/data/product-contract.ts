@@ -95,19 +95,19 @@ export function validateCatalogProduct(value: unknown): string[] {
   if (!value || typeof value !== 'object') return ['Product record must be an object'];
   const product = value as Partial<VerifiedCatalogProduct>;
   const errors: string[] = [];
-  if (!product.id?.trim()) errors.push('Missing stable product id');
-  if (!product.title?.trim()) errors.push('Missing product title');
-  if (!product.department?.trim()) errors.push('Missing department');
-  if (!product.category?.trim()) errors.push('Missing product category');
-  if (!product.source?.provider || !product.source.externalId?.trim()) errors.push('Missing source provider or external product id');
-  if (!product.source?.productUrl || !isHttpUrl(product.source.productUrl)) errors.push('Missing valid original product URL');
-  if (!product.source?.fetchedAt || !isIsoDate(product.source.fetchedAt)) errors.push('Missing ISO source fetch timestamp');
+  if (typeof product.id !== 'string' || !product.id.trim()) errors.push('Missing stable product id');
+  if (typeof product.title !== 'string' || !product.title.trim()) errors.push('Missing product title');
+  if (typeof product.department !== 'string' || !product.department.trim()) errors.push('Missing department');
+  if (typeof product.category !== 'string' || !product.category.trim()) errors.push('Missing product category');
+  if (!product.source?.provider || typeof product.source.externalId !== 'string' || !product.source.externalId.trim()) errors.push('Missing source provider or external product id');
+  if (typeof product.source?.productUrl !== 'string' || !isHttpUrl(product.source.productUrl)) errors.push('Missing valid original product URL');
+  if (typeof product.source?.fetchedAt !== 'string' || !isIsoDate(product.source.fetchedAt)) errors.push('Missing ISO source fetch timestamp');
 
   if (!Array.isArray(product.images) || product.images.length === 0) errors.push('At least one sourced product image is required');
   else product.images.forEach((image, index) => {
     if (!isHttpUrl(image.url)) errors.push(`Image ${index + 1} has an invalid URL`);
-    if (!image.license?.trim()) errors.push(`Image ${index + 1} is missing its licence`);
-    if (!image.attribution?.trim()) errors.push(`Image ${index + 1} is missing attribution`);
+    if (typeof image.license !== 'string' || !image.license.trim()) errors.push(`Image ${index + 1} is missing its licence`);
+    if (typeof image.attribution !== 'string' || !image.attribution.trim()) errors.push(`Image ${index + 1} is missing attribution`);
   });
 
   const validatePrice = (price: SourcedPrice | undefined, label: string) => {
@@ -123,7 +123,7 @@ export function validateCatalogProduct(value: unknown): string[] {
   if (product.rating) {
     if (!Number.isFinite(product.rating.value) || product.rating.value < 0 || product.rating.value > 5) errors.push('Rating must be between 0 and 5');
     if (!Number.isInteger(product.rating.count) || product.rating.count < 0) errors.push('Rating count must be a non-negative integer');
-    if (!product.rating.provider?.trim() || !isHttpUrl(product.rating.sourceUrl) || !isIsoDate(product.rating.verifiedAt)) errors.push('Rating is missing provider provenance');
+    if (typeof product.rating.provider !== 'string' || !product.rating.provider.trim() || !isHttpUrl(product.rating.sourceUrl) || !isIsoDate(product.rating.verifiedAt)) errors.push('Rating is missing provider provenance');
   }
   if (!product.availability || !['in_stock', 'out_of_stock', 'preorder', 'unknown'].includes(product.availability)) errors.push('Availability must be explicit, including unknown');
   if (!Array.isArray(product.variants)) errors.push('Variants must be an array');
