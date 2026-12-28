@@ -25,7 +25,7 @@ describe('Open Facts provider adapter', () => {
     expect(product?.availability).toBe('unknown');
     expect(product?.price).toBeUndefined();
     expect(product?.rating).toBeUndefined();
-    expect(product?.images[0].license).toContain('Creative Commons');
+    expect(product?.images[0].license).toBe('CC BY-SA 4.0');
   });
 
   it('rejects records without an actual image rather than inventing a product photo', () => {
