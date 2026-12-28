@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEPARTMENTS } from './catalogue';
+import { CURATED_COLLECTIONS, DEPARTMENTS, MERCHANDISE_DEPARTMENTS } from './catalogue';
 
 const curatedCollections = new Set([
   'Budget Collections',
@@ -15,7 +15,12 @@ describe('VELMORA department taxonomy', () => {
     expect(new Set(DEPARTMENTS.map(item => item.name)).size).toBe(50);
     const collections = DEPARTMENTS.filter(item => curatedCollections.has(item.name));
     expect(collections).toHaveLength(5);
+    expect(MERCHANDISE_DEPARTMENTS).toHaveLength(45);
+    expect(CURATED_COLLECTIONS).toHaveLength(5);
+    expect(MERCHANDISE_DEPARTMENTS.every(item => item.group !== 'curated')).toBe(true);
   });
+
+  it('does not export a synthetic generated product factory', async () => { const catalogue = await import('./catalogue'); expect('GENERATED_PRODUCTS' in catalogue).toBe(false); expect('TOTAL_DEMO_PRODUCTS' in catalogue).toBe(false); });
 
   it('does not certify generated records as verified products', () => {
     const generatedRecord = { id: 1001, name: 'Generated phone', price: 9999, rating: 4.8, reviews: 120 };
