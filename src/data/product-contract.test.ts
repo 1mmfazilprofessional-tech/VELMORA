@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildCategoryCoverage, isVerifiedCatalogProduct, validateCatalogProduct, type VerifiedCatalogProduct } from './product-contract';
+import { availabilityLabel, buildCategoryCoverage, filterVerifiedProducts, formatSourcedPrice, isVerifiedCatalogProduct, validateCatalogProduct, type VerifiedCatalogProduct } from './product-contract';
 
 const validProduct: VerifiedCatalogProduct = {
   id: 'open-food-facts:8900000000001',
@@ -56,6 +56,19 @@ describe('verified product data contract', () => {
   });
 
   it('keeps the live catalogue empty until source and image rights are verified', () => { expect(buildCategoryCoverage(['Groceries'], []).map(item => item.verifiedProducts)).toEqual([0]); });
+
+  it('filters verified records by text, department and brand and sorts sourced prices', () => {
+    const second = { ...validProduct, id: 'open-food-facts:8900000000002', title: 'Zest cereal', brand: 'Zest', price: { amount: 125, currency: 'INR', verifiedAt: '2026-12-28T10:00:00.000Z', sourceUrl: validProduct.source.productUrl } };
+    const first = { ...validProduct, price: { amount: 90, currency: 'INR', verifiedAt: '2026-12-28T10:00:00.000Z', sourceUrl: validProduct.source.productUrl } };
+    expect(filterVerifiedProducts([first, second], 'cereal', 'Groceries', 'Zest', 'price-ascending')).toEqual([second]);
+    expect(filterVerifiedProducts([second, first], '', 'Groceries', 'All brands', 'price-ascending').map(p => p.price?.amount)).toEqual([90,125]);
+    expect(filterVerifiedProducts([second, first], '', 'Groceries', 'All brands', 'title-ascending').map(p => p.title)).toEqual(['Example packaged food','Zest cereal']);
+  });
+
+  it('formats only sourced prices and labels unknown availability honestly', () => {
+    expect(formatSourcedPrice({ amount: 1299, currency: 'INR', verifiedAt: '2026-12-28T10:00:00.000Z', sourceUrl: validProduct.source.productUrl })).toContain('1,299');
+    expect(availabilityLabel('unknown')).toBe('Availability not supplied');
+  });
 
   it('reports empty categories honestly rather than padding them', () => {
     const report = buildCategoryCoverage(['Groceries', 'Smartphones'], [validProduct]);
