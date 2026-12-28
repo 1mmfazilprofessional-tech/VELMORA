@@ -94,3 +94,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .verified-product-copy>a{display:inline-flex;align-items:center;gap:5px;font-size:9px;border-bottom:1px solid #9b8c83;padding-bottom:4px}.verified-product-copy small{display:block;color:#818181;font-size:8px;line-height:1.5;margin-top:10px}
 .verified-shelf-note{font-size:9px;line-height:1.6;color:#777;margin:22px 0 0}
 @media(max-width:650px){.verified-shelf-head{display:block}.verified-count{display:block;margin-top:15px}.verified-product{grid-template-columns:105px 1fr}.verified-product-image{min-height:190px;padding:7px}.verified-product-copy{padding:12px}}
+
+.verified-empty{grid-column:1/-1;padding:30px;border:1px dashed #bcb6aa;color:#667085;font-size:12px;line-height:1.8;background:#faf9f6}
+.product-bottom small{display:block;color:#777;font-size:9px;margin-top:4px}
