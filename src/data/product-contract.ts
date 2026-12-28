@@ -186,3 +186,41 @@ export function buildCategoryCoverage(
     };
   });
 }
+
+export type VerifiedProductSort = 'source-order' | 'price-ascending' | 'price-descending' | 'title-ascending';
+
+export function filterVerifiedProducts(
+  products: VerifiedCatalogProduct[],
+  query: string,
+  department: string,
+  brand: string,
+  sort: VerifiedProductSort,
+): VerifiedCatalogProduct[] {
+  const term = query.trim().toLocaleLowerCase();
+  const matches = products.filter(product => {
+    const searchable = [
+      product.title, product.brand ?? '', product.department, product.category,
+      product.description ?? '', product.identifiers.gtin ?? '', product.identifiers.sku ?? '',
+      ...product.specifications.map(spec => `${spec.label} ${spec.value}`),
+      ...product.variants.flatMap(variant => Object.values(variant.options)),
+    ].join(' ').toLocaleLowerCase();
+    return (!term || searchable.includes(term))
+      && (department === 'All departments' || product.department === department)
+      && (brand === 'All brands' || product.brand === brand);
+  });
+  if (sort === 'price-ascending') matches.sort((a,b) => (a.price?.amount ?? Number.POSITIVE_INFINITY) - (b.price?.amount ?? Number.POSITIVE_INFINITY));
+  if (sort === 'price-descending') matches.sort((a,b) => (b.price?.amount ?? Number.NEGATIVE_INFINITY) - (a.price?.amount ?? Number.NEGATIVE_INFINITY));
+  if (sort === 'title-ascending') matches.sort((a,b) => a.title.localeCompare(b.title));
+  return matches;
+}
+
+export function availabilityLabel(value: Availability): string {
+  return value === 'in_stock' ? 'In stock'
+    : value === 'out_of_stock' ? 'Out of stock'
+      : value === 'preorder' ? 'Pre-order'
+        : 'Availability not supplied';
+}
+
+export function formatSourcedPrice(price: SourcedPrice): string {
+  return new Intl.NumberFormat('en-IN', { style: 'currency', currency: price.currency, maximumFractionDigits: 2 }).format(price.amount);
+}
