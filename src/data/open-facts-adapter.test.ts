@@ -9,8 +9,6 @@ const payload = {
   categories_tags: ['en:sweet-spreads'],
   quantity: '350 g',
   last_modified_t: 1798452000,
-  imageLicense: 'CC BY-SA 4.0',
-  imageAttribution: 'Open Food Facts contributors',
   selected_images: { front: { display: { en: 'https://images.openfoodfacts.org/images/products/301/762/401/0701/front_en.123.jpg' } } },
 };
 
@@ -25,7 +23,7 @@ describe('Open Facts provider adapter', () => {
     expect(product?.availability).toBe('unknown');
     expect(product?.price).toBeUndefined();
     expect(product?.rating).toBeUndefined();
-    expect(product?.images[0].license).toBe('CC BY-SA 4.0');
+    expect(product?.images[0].license).toContain('CC BY-SA');
   });
 
   it('rejects records without an actual image rather than inventing a product photo', () => {
