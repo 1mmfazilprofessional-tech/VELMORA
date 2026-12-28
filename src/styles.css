@@ -81,3 +81,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .modal-image:has(.velmora-spatial) .spatial-stage{height:390px}
 .modal-image:has(.velmora-spatial) .viewer-mode-tabs{position:sticky;left:auto;bottom:auto;transform:none;width:max-content;margin:12px auto 0}
 @media(max-width:760px){.modal-image:has(.velmora-spatial){min-height:700px}.modal-image:has(.velmora-spatial) .velmora-spatial{min-height:680px;padding:14px}.modal-image:has(.velmora-spatial) .spatial-stage{height:310px}}
+
+.verified-shelf{background:#f0ede6;border-top:1px solid #dcd6cb;border-bottom:1px solid #dcd6cb}
+.verified-shelf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:28px}
+.verified-shelf-head h2{font:500 clamp(34px,4vw,52px)/1 'Playfair Display',serif;letter-spacing:-.04em;margin:16px 0 10px}.verified-shelf-head h2 em{color:var(--burgundy)}
+.verified-shelf-head p{max-width:560px;color:#667085;font-size:12px;line-height:1.8;margin:0}.verified-count{font-size:9px;letter-spacing:.16em;color:#42634f;white-space:nowrap}
+.verified-shelf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.verified-product{display:grid;grid-template-columns:140px 1fr;background:#faf9f6;border:1px solid #ded9d0;min-height:210px}
+.verified-product-image{position:relative;background:#e6e1d8;display:grid;place-items:center;padding:12px;min-height:190px}.verified-product-image img{width:100%;height:160px;object-fit:contain;mix-blend-mode:multiply}.verified-product-image span{position:absolute;bottom:8px;left:9px;font-size:7px;letter-spacing:.14em;color:#53665b}
+.verified-product-copy{padding:17px;min-width:0}.verified-brand{font-size:8px;letter-spacing:.1em;color:#712f45;text-transform:uppercase}.verified-product-copy h3{font:500 20px 'Playfair Display',serif;margin:8px 0 5px}.verified-product-copy>p{font-size:10px;color:#667085;margin:0 0 12px}
+.verified-facts{display:grid;gap:5px;font-size:9px;color:#667085;margin-bottom:12px}.verified-facts b{color:#242a33;display:inline-block;min-width:82px}
+.verified-product-copy>a{display:inline-flex;align-items:center;gap:5px;font-size:9px;border-bottom:1px solid #9b8c83;padding-bottom:4px}.verified-product-copy small{display:block;color:#818181;font-size:8px;line-height:1.5;margin-top:10px}
+.verified-shelf-note{font-size:9px;line-height:1.6;color:#777;margin:22px 0 0}
+@media(max-width:650px){.verified-shelf-head{display:block}.verified-count{display:block;margin-top:15px}.verified-product{grid-template-columns:105px 1fr}.verified-product-image{min-height:190px;padding:7px}.verified-product-copy{padding:12px}}
