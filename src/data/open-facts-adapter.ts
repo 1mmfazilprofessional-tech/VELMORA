@@ -10,6 +10,8 @@ export interface OpenFactsProductPayload {
   categories_tags?: string[];
   quantity?: string;
   last_modified_t?: number;
+  imageLicense?: string;
+  imageAttribution?: string;
   selected_images?: {
     front?: {
       display?: Record<string, string>;
@@ -51,7 +53,7 @@ export function normalizeOpenFactsProduct(
     ?? raw.selected_images?.front?.display?.xx
     ?? raw.selected_images?.front?.small?.en
     ?? raw.selected_images?.front?.thumb?.en;
-  if (!imageUrl || !/^https:\/\//.test(imageUrl)) return null;
+  if (!imageUrl || !/^https:\/\//.test(imageUrl) || !raw.imageLicense?.trim() || !raw.imageAttribution?.trim()) return null;
 
   const provider = projectProvider[project];
   const sourceModified = raw.last_modified_t && raw.last_modified_t > 0
@@ -93,8 +95,8 @@ export function normalizeOpenFactsProduct(
     images: [{
       url: imageUrl,
       alt: `${title} product packaging`,
-      license: 'Creative Commons Attribution-ShareAlike (Open Facts image licence)',
-      attribution: 'Open Facts community contributors',
+      license: raw.imageLicense,
+      attribution: raw.imageAttribution,
       sourceUrl: productUrl,
     }],
     availability: 'unknown',
