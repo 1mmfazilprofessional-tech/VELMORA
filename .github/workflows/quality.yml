@@ -18,5 +18,9 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Dependency vulnerability inventory
+        run: |
+          npm audit --json > "$RUNNER_TEMP/npm-audit.json" || true
+          node -e 'const a=require(process.env.RUNNER_TEMP+"/npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities||{})) console.log(JSON.stringify({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{name:x.name,title:x.title,url:x.url,range:x.range})})); console.log("audit totals",JSON.stringify(a.metadata?.vulnerabilities||{}))'
       - name: Catalogue integrity, TypeScript and production build
         run: npm run check
