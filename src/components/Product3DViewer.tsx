@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import './Product3DViewer.css'
 
-type Props = { category:string; name:string; color?:string }
+type Props = { category:string; name:string; color?:string; modelUrl?:string }
 type Environment = 'Coast'|'Forest'|'Alpine'|'Rooftop'|'Desert'
 const environments:Environment[]=['Coast','Forest','Alpine','Rooftop','Desert']
 
@@ -124,9 +125,9 @@ function makeEnvironment(scene:THREE.Scene,kind:Environment,ground:THREE.MeshSta
 }
 function metalMaterial(){return new THREE.MeshStandardMaterial({color:'#b9b5ab',metalness:.65,roughness:.4})}
 
-export default function Product3DViewer({category,name,color='#c9a66b'}:Props){
+export default function Product3DViewer({category,name,color='#c9a66b',modelUrl}:Props){
  const host=useRef<HTMLDivElement>(null),sceneRef=useRef<{renderer:THREE.WebGLRenderer;controls:OrbitControls;camera:THREE.PerspectiveCamera;scene:THREE.Scene;model:THREE.Group}|null>(null)
- const [ready,setReady]=useState(false),[lighting,setLighting]=useState(true),[full,setFull]=useState(false),[autoRotate,setAutoRotate]=useState(true),[environment,setEnvironment]=useState<Environment>('Coast'),[hotspot,setHotspot]=useState('')
+ const [ready,setReady]=useState(false),[lighting,setLighting]=useState(true),[full,setFull]=useState(false),[autoRotate,setAutoRotate]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches),[environment,setEnvironment]=useState<Environment>('Coast'),[hotspot,setHotspot]=useState(''),[modelStatus,setModelStatus]=useState('')
  useEffect(()=>{
   const el=host.current;if(!el)return;let frame=0;let disposed=false
   const scene=new THREE.Scene();const sky=environment==='Forest'?'#aabeb0':environment==='Alpine'?'#b9c7d3':environment==='Rooftop'?'#c6c5c0':environment==='Desert'?'#d8b88e':'#a9c5ce'
@@ -143,16 +144,19 @@ export default function Product3DViewer({category,name,color='#c9a66b'}:Props){
   const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.55,.22,96),new THREE.MeshStandardMaterial({color:'#e5e0d6',metalness:.28,roughness:.32}));plinth.position.y=-1.22;plinth.receiveShadow=true;plinth.castShadow=true;scene.add(plinth)
   const rim=new THREE.Mesh(new THREE.TorusGeometry(1.43,.025,12,96),new THREE.MeshStandardMaterial({color:'#c9a66b',metalness:.85,roughness:.22}));rim.rotation.x=Math.PI/2;rim.position.y=-1.1;scene.add(rim)
   const model=productModel(category,name,color);scene.add(model)
+  setModelStatus(modelUrl?'Loading supplied 3D asset…':'Illustrative geometry · no exact SKU model supplied')
+  if(modelUrl){const loader=new GLTFLoader();loader.load(modelUrl,gltf=>{if(disposed){gltf.scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const material=o.material;if(Array.isArray(material))material.forEach(m=>m.dispose());else material.dispose()}});return}const imported=gltf.scene;const bounds=new THREE.Box3().setFromObject(imported);const size=bounds.getSize(new THREE.Vector3());const center=bounds.getCenter(new THREE.Vector3());const largest=Math.max(size.x,size.y,size.z);if(largest>0){imported.scale.setScalar(2.1/largest);imported.position.sub(center.multiplyScalar(2.1/largest))}scene.remove(model);scene.add(imported);setModelStatus('Supplied GLB / glTF model loaded')},undefined,()=>{if(!disposed)setModelStatus('3D asset could not load · illustrative model retained')})}
   const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=3.1;controls.maxDistance=12;controls.maxPolarAngle=Math.PI*.82;controls.target.set(0,0,0);controls.autoRotate=autoRotate;controls.autoRotateSpeed=1.1
   const resize=()=>{const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
   resize();const observer=new ResizeObserver(resize);observer.observe(el)
   const animate=()=>{if(disposed)return;frame=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)};animate()
   sceneRef.current={renderer,controls,camera,scene,model};setReady(true)
   return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();controls.dispose();renderer.dispose();renderer.domElement.remove();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const m=o.material;if(Array.isArray(m))m.forEach(x=>x.dispose());else m.dispose()}});sceneRef.current=null}
- },[category,name,color,environment])
+ },[category,name,color,environment,modelUrl])
  useEffect(()=>{const current=sceneRef.current;if(!current)return;current.controls.autoRotate=autoRotate;current.scene.children.forEach(o=>{if(o instanceof THREE.HemisphereLight)o.intensity=lighting?1.65:.5;if(o instanceof THREE.DirectionalLight)o.intensity=o.position.x<0?(lighting?3.2:.7):(lighting?.8:.25)})},[autoRotate,lighting])
  const reset=()=>{const s=sceneRef.current;if(!s)return;s.camera.position.set(4,2.5,5.8);s.controls.target.set(0,0,0);s.controls.update()}
- const fullscreen=()=>{const el=host.current;if(!el)return;if(!document.fullscreenElement)el.requestFullscreen?.().then(()=>setFull(true)).catch(()=>{});else document.exitFullscreen?.().then(()=>setFull(false)).catch(()=>{})}
+ useEffect(()=>{const sync=()=>setFull(Boolean(document.fullscreenElement&&host.current?.contains(document.fullscreenElement)));document.addEventListener('fullscreenchange',sync);return()=>document.removeEventListener('fullscreenchange',sync)},[])
+ const fullscreen=()=>{const el=host.current;if(!el)return;if(!document.fullscreenElement)el.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.().catch(()=>{})}
  return <section className="velmora-spatial" aria-label="Interactive outdoor product showroom">
   <div className="spatial-heading"><div><span className="spatial-kicker">VELMORA / SPATIAL SHOWROOM</span><h3>Take the object <em>outside.</em></h3><p>Explore the product in five real-time, navigable 3D environments.</p></div><span className="spatial-live"><i/> REAL-TIME WEBGL</span></div>
   <div className="spatial-environments" role="group" aria-label="Choose outdoor environment">{environments.map(e=><button type="button" key={e} className={environment===e?'active':''} onClick={()=>setEnvironment(e)}>{e}</button>)}</div>
@@ -163,6 +167,6 @@ export default function Product3DViewer({category,name,color='#c9a66b'}:Props){
   </div>
   <div className="spatial-feature-row"><button type="button" onClick={()=>setHotspot('Form & silhouette')}>01 / Form</button><button type="button" onClick={()=>setHotspot('Material study')}>02 / Material</button><button type="button" onClick={()=>setHotspot('Finish & detail')}>03 / Finish</button><span>CONCEPT MODEL · NOT AN EXACT SKU</span></div>
   <div className="velmora-3d-controls"><button type="button" onClick={reset}>Reset camera</button><button type="button" onClick={()=>setAutoRotate(v=>!v)}>{autoRotate?'Pause rotation':'Auto rotate'}</button><button type="button" onClick={()=>setLighting(v=>!v)}>{lighting?'Soft daylight':'Studio lighting'}</button><button type="button" onClick={fullscreen}>{full?'Exit fullscreen':'Fullscreen'}</button></div>
-  <p className="velmora-3d-disclaimer">{ready?'Live Three.js geometry · touch or drag to orbit · pinch / scroll to zoom':'Preparing the 3D scene'} · {environment} environment · illustrative product geometry.</p>
+  <p className="velmora-3d-disclaimer">{ready?'Live Three.js scene · touch or drag to orbit · pinch / scroll to zoom':'Preparing the 3D scene'} · {environment} environment · {modelStatus}</p>
  </section>
 }
