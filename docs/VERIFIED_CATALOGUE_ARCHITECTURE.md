@@ -70,4 +70,4 @@ A department with no verified products is reported as empty. A non-empty departm
 
 ## Current honest status
 
-This commit introduces the data contract, validation tests and coverage calculation. It does not claim that live provider credentials, retailer agreements, inventory or all-category product coverage are active. The existing concept/demo records remain separate from the verified product model until the UI/data-source migration is completed.
+This branch renders a separate source-traceable product shelf using one Open Food Facts product record (Ferrero Nutella, barcode 3017624010701). It has no retail price, rating or availability because those fields are not supplied. Twelve curated products remain in a clearly labelled concept showcase. The generated 1,000-record catalogue is no longer included in the storefront dataset. This is not full category coverage or a live Indian retailer marketplace.
