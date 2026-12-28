@@ -9,6 +9,8 @@ const payload = {
   categories_tags: ['en:sweet-spreads'],
   quantity: '350 g',
   last_modified_t: 1798452000,
+  imageLicense: 'CC BY-SA 4.0',
+  imageAttribution: 'Open Food Facts contributors',
   selected_images: { front: { display: { en: 'https://images.openfoodfacts.org/images/products/301/762/401/0701/front_en.123.jpg' } } },
 };
 
