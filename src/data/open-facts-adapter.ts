@@ -62,7 +62,7 @@ export function normalizeOpenFactsProduct(
       : project === 'petfood' ? 'Pet Supplies'
         : 'Everyday Essentials';
   const category = raw.categories?.split(',')[0]?.trim()
-    || raw.categories_tags?.[0]?.replace(/^en:/, '').replaceAll('-', ' ')
+    || raw.categories_tags?.[0]?.replace(/^en:/, '') .replace(/-/g, ' ')
     || department;
 
   const specifications = raw.quantity?.trim()
