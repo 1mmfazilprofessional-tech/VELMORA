@@ -1,0 +1,188 @@
+export type CatalogueProvider =
+  | 'open-food-facts'
+  | 'open-beauty-facts'
+  | 'open-pet-food-facts'
+  | 'open-products-facts'
+  | 'amazon-creators'
+  | 'shopify'
+  | 'ondc'
+  | 'merchant-feed'
+  | 'authorized-manual';
+
+export type CurrencyCode = string;
+export type Availability = 'in_stock' | 'out_of_stock' | 'preorder' | 'unknown';
+
+export interface ProductSource {
+  provider: CatalogueProvider;
+  externalId: string;
+  productUrl: string;
+  fetchedAt: string;
+  sourceLicense?: string;
+  attribution?: string;
+}
+
+export interface ProductImageSource {
+  url: string;
+  alt: string;
+  license: string;
+  attribution: string;
+  sourceUrl?: string;
+}
+
+export interface SourcedPrice {
+  amount: number;
+  currency: CurrencyCode;
+  verifiedAt: string;
+  sourceUrl: string;
+  compareAtAmount?: number;
+}
+
+export interface SourcedRating {
+  value: number;
+  count: number;
+  provider: string;
+  verifiedAt: string;
+  sourceUrl: string;
+}
+
+export interface ProductVariantRecord {
+  id: string;
+  sku?: string;
+  gtin?: string;
+  options: Record<string, string>;
+  availability: Availability;
+  price?: SourcedPrice;
+}
+
+export interface ProductSpecification {
+  key: string;
+  label: string;
+  value: string | number | boolean;
+  unit?: string;
+  sourceUrl: string;
+  verifiedAt: string;
+}
+
+export interface VerifiedCatalogProduct {
+  id: string;
+  title: string;
+  brand?: string;
+  department: string;
+  category: string;
+  description?: string;
+  identifiers: { gtin?: string; sku?: string; mpn?: string; asin?: string };
+  source: ProductSource;
+  images: ProductImageSource[];
+  price?: SourcedPrice;
+  rating?: SourcedRating;
+  availability: Availability;
+  variants: ProductVariantRecord[];
+  specifications: ProductSpecification[];
+  sellerName?: string;
+  sellerUrl?: string;
+  warranty?: string;
+  deliveryInformation?: string;
+}
+
+const isHttpUrl = (value: string) => {
+  try { const url = new URL(value); return url.protocol === 'https:' || url.protocol === 'http:'; }
+  catch { return false; }
+};
+
+const isIsoDate = (value: string) => Number.isFinite(Date.parse(value)) && /^\d{4}-\d{2}-\d{2}T/.test(value);
+
+export function validateCatalogProduct(value: unknown): string[] {
+  if (!value || typeof value !== 'object') return ['Product record must be an object'];
+  const product = value as Partial<VerifiedCatalogProduct>;
+  const errors: string[] = [];
+  if (!product.id?.trim()) errors.push('Missing stable product id');
+  if (!product.title?.trim()) errors.push('Missing product title');
+  if (!product.department?.trim()) errors.push('Missing department');
+  if (!product.category?.trim()) errors.push('Missing product category');
+  if (!product.source?.provider || !product.source.externalId?.trim()) errors.push('Missing source provider or external product id');
+  if (!product.source?.productUrl || !isHttpUrl(product.source.productUrl)) errors.push('Missing valid original product URL');
+  if (!product.source?.fetchedAt || !isIsoDate(product.source.fetchedAt)) errors.push('Missing ISO source fetch timestamp');
+
+  if (!Array.isArray(product.images) || product.images.length === 0) errors.push('At least one sourced product image is required');
+  else product.images.forEach((image, index) => {
+    if (!isHttpUrl(image.url)) errors.push(`Image ${index + 1} has an invalid URL`);
+    if (!image.license?.trim()) errors.push(`Image ${index + 1} is missing its licence`);
+    if (!image.attribution?.trim()) errors.push(`Image ${index + 1} is missing attribution`);
+  });
+
+  const validatePrice = (price: SourcedPrice | undefined, label: string) => {
+    if (!price) return;
+    if (!Number.isFinite(price.amount) || price.amount < 0) errors.push(`${label} has an invalid amount`);
+    if (!/^[A-Z]{3}$/.test(price.currency)) errors.push(`${label} must use a three-letter ISO currency code`);
+    if (!isIsoDate(price.verifiedAt)) errors.push(`${label} is missing a valid verification timestamp`);
+    if (!isHttpUrl(price.sourceUrl)) errors.push(`${label} is missing its source URL`);
+    if (price.compareAtAmount !== undefined && (!Number.isFinite(price.compareAtAmount) || price.compareAtAmount <= price.amount)) errors.push(`${label} comparison price must be greater than the current price`);
+  };
+  validatePrice(product.price, 'Price');
+
+  if (product.rating) {
+    if (!Number.isFinite(product.rating.value) || product.rating.value < 0 || product.rating.value > 5) errors.push('Rating must be between 0 and 5');
+    if (!Number.isInteger(product.rating.count) || product.rating.count < 0) errors.push('Rating count must be a non-negative integer');
+    if (!product.rating.provider?.trim() || !isHttpUrl(product.rating.sourceUrl) || !isIsoDate(product.rating.verifiedAt)) errors.push('Rating is missing provider provenance');
+  }
+  if (!product.availability || !['in_stock', 'out_of_stock', 'preorder', 'unknown'].includes(product.availability)) errors.push('Availability must be explicit, including unknown');
+  if (!Array.isArray(product.variants)) errors.push('Variants must be an array');
+  else {
+    const ids = product.variants.map(variant => variant.id);
+    if (new Set(ids).size !== ids.length) errors.push('Variant ids must be unique');
+    product.variants.forEach((variant, index) => {
+      if (!variant.id?.trim()) errors.push(`Variant ${index + 1} is missing an id`);
+      if (!variant.availability || !['in_stock', 'out_of_stock', 'preorder', 'unknown'].includes(variant.availability)) errors.push(`Variant ${index + 1} has invalid availability`);
+      validatePrice(variant.price, `Variant ${index + 1} price`);
+    });
+  }
+  if (!Array.isArray(product.specifications)) errors.push('Specifications must be an array');
+  else product.specifications.forEach((spec, index) => {
+    if (!spec.key?.trim() || !spec.label?.trim() || spec.value === undefined || spec.value === null || !isHttpUrl(spec.sourceUrl) || !isIsoDate(spec.verifiedAt)) errors.push(`Specification ${index + 1} is missing value provenance`);
+  });
+  return errors;
+}
+
+export function isVerifiedCatalogProduct(value: unknown): value is VerifiedCatalogProduct {
+  return validateCatalogProduct(value).length === 0;
+}
+
+export type CategoryCoverage = {
+  department: string;
+  verifiedProducts: number;
+  distinctBrands: number;
+  variants: number;
+  minimumPrice?: number;
+  maximumPrice?: number;
+  pricedProducts: number;
+  licensedImages: number;
+  ratedProducts: number;
+  sourceProviders: string[];
+  completeness: 'empty' | 'partial' | 'review-required';
+};
+
+export function buildCategoryCoverage(
+  departments: string[],
+  products: VerifiedCatalogProduct[],
+): CategoryCoverage[] {
+  return departments.map(department => {
+    const records = products.filter(product => product.department === department);
+    const prices = records.flatMap(product => product.price ? [product.price.amount] : []);
+    const rated = records.filter(product => Boolean(product.rating));
+    const brands = new Set(records.map(product => product.brand).filter((brand): brand is string => Boolean(brand)));
+    const providers = [...new Set(records.map(product => product.source.provider))].sort();
+    return {
+      department,
+      verifiedProducts: records.length,
+      distinctBrands: brands.size,
+      variants: records.reduce((sum, product) => sum + product.variants.length, 0),
+      minimumPrice: prices.length ? Math.min(...prices) : undefined,
+      maximumPrice: prices.length ? Math.max(...prices) : undefined,
+      pricedProducts: prices.length,
+      licensedImages: records.reduce((sum, product) => sum + product.images.length, 0),
+      ratedProducts: rated.length,
+      sourceProviders: providers,
+      completeness: records.length === 0 ? 'empty' : 'partial',
+    };
+  });
+}
