@@ -90,7 +90,7 @@ export function normalizeOpenFactsProduct(
       productUrl,
       fetchedAt,
       sourceLicense: 'Open Database License (ODbL)',
-      attribution: 'Open Facts community contributors',
+      attribution: raw.imageAttribution,
     },
     images: [{
       url: imageUrl,
