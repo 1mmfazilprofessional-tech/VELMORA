@@ -42,6 +42,7 @@ describe('verified product data contract', () => {
   it('rejects generated demo records with no provider provenance', () => {
     const fake = { id: 1001, name: 'Generated phone', price: 9999, rating: 4.8, reviews: 120 };
     expect(isVerifiedCatalogProduct(fake)).toBe(false);
+    expect(validateCatalogProduct(fake)).toContain('Missing stable product id');
     expect(validateCatalogProduct(fake).length).toBeGreaterThan(0);
   });
 
