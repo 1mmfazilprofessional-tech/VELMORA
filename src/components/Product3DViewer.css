@@ -28,3 +28,5 @@
 .velmora-3d-disclaimer{font-size:9px;color:#777;margin:12px 0 0;line-height:1.6}
 @media(max-width:720px){.velmora-spatial{padding:17px;margin-top:28px}.spatial-heading{display:block}.spatial-live{margin-top:14px}.spatial-stage{height:340px}.spatial-environments{display:grid;grid-template-columns:repeat(3,1fr)}.spatial-environments button{padding:10px 5px}.spatial-feature-row>span{width:100%;margin:5px 0 0}.velmora-3d-controls button{flex:1 1 calc(50% - 8px)}}
 @media(prefers-reduced-motion:reduce){.spatial-environments button,.velmora-3d-controls button{transition:none}}
+
+.velmora-3d-canvas:fullscreen{width:100vw;height:100vh;min-height:100vh;background:#171b24}.velmora-3d-canvas:fullscreen canvas{width:100%;height:100%}
