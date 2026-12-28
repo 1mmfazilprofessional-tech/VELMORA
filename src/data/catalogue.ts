@@ -51,39 +51,6 @@ export const DEPARTMENTS: Department[] = [
 {name:"Seasonal Collections",group:"curated",subcategories:["Summer edit","Monsoon essentials","Winter layers","Festive selections","Gift season"],material:"Seasonal textile · Material concept",image:"photo-1515886657613-9f3515b0c78f",brands:["Atelier Serein","Maison Vale"],features:["Seasonal edit","Gift-ready selection","Weather-aware concept"],sizes:["S","M","L","One size"],colors:[{name:"Terracotta",hex:"#b76e52"},{name:"Forest",hex:"#263b35"}]},
 {name:"Everyday Essentials",group:"curated",subcategories:["Daily carry","Personal care","Home basics","Workday objects","On-the-go"],material:"Durable everyday material concept",image:"photo-1494438639946-1ebd1d20bf85",brands:["Daily Edit","Noma Objects"],features:["Daily-use essential","Easy organisation","Versatile design"],sizes:["Compact","Standard","Family"],colors:[{name:"Natural",hex:"#b8a58d"},{name:"Black",hex:"#252525"}]}
 ]
-const MODEL_NAMES = ["Aster","Forma","Luma","Sora","Miro","Cove","Arden","Solace","Nova","Vale","Orbit","Linea","Morrow","Cedar","Avenue","Halo","Sable","Elara","Nori","Vesper"]
-const DESCRIPTION = ["A carefully considered design concept balancing everyday utility with a refined silhouette.","A versatile demonstration piece with a clear product identity and category-specific details.","An editorial product study exploring material, proportion and practical use.","A modern everyday concept designed around thoughtful form and adaptable styling."]
-const basePrice: Record<string,number> = {fashion:2490,baby:890,accessories:1590,electronics:3990,home:1290,beauty:690,sports:1190,travel:1490,automotive:990,media:390,office:290,education:590,kids:790,pets:690,grocery:190,curated:990}
-const categoryImages: Record<string,string[]> = {
-fashion:["photo-1598033129183-c4f50c736f10","photo-1483985988355-763728e1935b","photo-1591047139829-d91aecb6caea"],
-baby:["photo-1519689680058-324335c77eba","photo-1519238263530-99bdd11df2ea"],accessories:["photo-1584917865442-de89df76afd3","photo-1548036328-c9fa89d128fa"],electronics:["photo-1505740420928-5e560c06d30e","photo-1523275335684-37898b6baf30"],home:["photo-1507473885765-e6ed057f782c","photo-1555041469-a586c61ea9bc"],beauty:["photo-1608248543803-ba4f8c70ae0b","photo-1601049541289-9b1b7bbbfe19"],sports:["photo-1517836357463-d25dfeac3438","photo-1461896836934-ffe607ba8211"],travel:["photo-1488646953014-85cb44e25828","photo-1553062407-98eeb64c6a62"],automotive:["photo-1492144534655-ae79c964c9d7"],media:["photo-1544947950-fa07a98d237f"],office:["photo-1455390582262-044cdead277a","photo-1497366754035-f200968a6e72"],education:["photo-1509062522246-3755977927d7"],kids:["photo-1558060370-d644479cb6f7"],pets:["photo-1548199973-03cce0bbc87b"],grocery:["photo-1542838132-92c53300491e"],curated:["photo-1490481651871-ab68de25d43d","photo-1494438639946-1ebd1d20bf85"]
-}
-export const GENERATED_PRODUCTS = DEPARTMENTS.flatMap((department, departmentIndex) =>
-  MODEL_NAMES.map((model, modelIndex) => {
-    const id = 1001 + departmentIndex * MODEL_NAMES.length + modelIndex
-    const subcategory = department.subcategories[modelIndex % department.subcategories.length]
-    const price = Math.round((basePrice[department.group] ?? 990) * (1 + modelIndex * 0.105 + (departmentIndex % 5) * 0.08) / 10) * 10
-    const old = Math.round(price * (1.12 + (modelIndex % 5) * 0.035) / 10) * 10
-    const brand = department.brands[modelIndex % department.brands.length]
-    const material = department.material
-    const attributes = {group:department.group,subcategory,material,feature:department.features[modelIndex % department.features.length],tier:price < 1500 ? "Value" : price < 5000 ? "Midrange" : price < 12000 ? "Premium" : "Luxury",demoAvailability:modelIndex % 7 === 0 ? "Sample unavailable" : "Sample available"}
-    const imageSet = categoryImages[department.group] ?? [department.image]
-    return {
-      id, name: `${subcategory.replace(/s$/,"")} — ${model} ${String(departmentIndex + 1).padStart(2,"0")}-${String(modelIndex + 1).padStart(2,"0")}`,
-      brand, category:department.name, subcategory, price, old,
-      rating:Number((4.2 + ((departmentIndex * 3 + modelIndex * 2) % 8) * 0.1).toFixed(1)),
-      reviews:18 + ((departmentIndex * 31 + modelIndex * 17) % 240),
-      images:[imageSet[modelIndex % imageSet.length],imageSet[(modelIndex + 1) % imageSet.length]],
-      tag:modelIndex % 4 === 0 ? "Curated concept" : modelIndex % 4 === 1 ? "New study" : modelIndex % 4 === 2 ? "Everyday edit" : "Design selection",
-      colors:department.colors,sizes:department.sizes,material,
-      feature:department.features[modelIndex % department.features.length],
-      description:DESCRIPTION[(departmentIndex + modelIndex) % DESCRIPTION.length],
-      specs:[{label:"Department",value:department.name},{label:"Subcategory",value:subcategory},{label:"Material study",value:material},{label:"Design feature",value:department.features[modelIndex % department.features.length]},{label:"Sample tier",value:attributes.tier}],
-      dimensions:["18 × 12 × 5 cm","24 × 18 × 8 cm","32 × 22 × 10 cm"][modelIndex % 3],
-      weight:["180 g","420 g","780 g"][modelIndex % 3],
-      attributes,createdAt:new Date(Date.UTC(2025 + Math.floor(modelIndex / 12), (departmentIndex + modelIndex) % 12, 1 + (modelIndex * 3) % 27)).toISOString(),
-      demoAvailability:attributes.demoAvailability
-    }
-  })
-)
-export const TOTAL_DEMO_PRODUCTS = GENERATED_PRODUCTS.length + 12
+
+export const MERCHANDISE_DEPARTMENTS = DEPARTMENTS.filter(department => department.group !== 'curated');
+export const CURATED_COLLECTIONS = DEPARTMENTS.filter(department => department.group === 'curated');
