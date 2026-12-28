@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildCategoryCoverage, isVerifiedCatalogProduct, validateCatalogProduct, type VerifiedCatalogProduct } from './product-contract';
+import importedProducts from './verified-products.json';
 
 const validProduct: VerifiedCatalogProduct = {
   id: 'open-food-facts:8900000000001',
@@ -53,6 +54,8 @@ describe('verified product data contract', () => {
     expect(validateCatalogProduct(invalid)).toContain('Price comparison price must be greater than the current price');
     expect(validateCatalogProduct(invalid)).toContain('Rating is missing provider provenance');
   });
+
+  it('accepts the sourced product without inventing retail fields', () => { expect(importedProducts).toHaveLength(1); expect(isVerifiedCatalogProduct(importedProducts[0])).toBe(true); expect(importedProducts[0].price).toBeUndefined(); expect(importedProducts[0].rating).toBeUndefined(); expect(importedProducts[0].availability).toBe('unknown'); });
 
   it('reports empty categories honestly rather than padding them', () => {
     const report = buildCategoryCoverage(['Groceries', 'Smartphones'], [validProduct]);
