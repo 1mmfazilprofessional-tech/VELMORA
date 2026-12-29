@@ -41,6 +41,11 @@ describe('catalogue-grounded retrieval', () => {
     expect(retrieveShoppingProducts([item], request).map(product => product.id)).toEqual(['merchant:one']);
   });
 
+  it('extracts a numeric budget from natural-language prompts', () => {
+    expect(validateShoppingRequest({ query: 'Find headphones under ₹5,000' }).value?.budgetMax).toBe(5000);
+    expect(validateShoppingRequest({ query: 'headphones below Rs. 7,500' }).value?.budgetMax).toBe(7500);
+  });
+
   it('applies budget only to records with matching sourced currency and price', () => {
     const request = validateShoppingRequest({ query: 'headphones', budgetMax: 5000, currency: 'INR' }).value!;
     expect(retrieveShoppingProducts([item], request)).toEqual([]);
