@@ -1,10 +1,13 @@
-name: VELMORA quality gate
+name: VELMORA Infinity quality gate
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/verified-multibrand-catalogue]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -15,8 +18,10 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install dependencies
-        run: npm install
-      - name: Type-check and production build
-        run: npm run build
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+      - name: TypeScript, unit tests and production build
+        run: npm run check
+      - name: Dependency security gate
+        run: npm audit --audit-level=moderate
