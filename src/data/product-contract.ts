@@ -115,7 +115,7 @@ export function validateCatalogProduct(value: unknown): string[] {
   const validatePrice = (price: SourcedPrice | undefined, label: string) => {
     if (!price) return;
     if (!Number.isFinite(price.amount) || price.amount < 0) errors.push(`${label} has an invalid amount`);
-    if (!/^[A-Z]{3}$/.test(price.currency)) errors.push(`${label} must use a three-letter ISO currency code`);
+    if (!isSupportedCurrency(price.currency)) errors.push(`${label} must use a supported ISO 4217 currency code`);
     if (!isIsoDate(price.verifiedAt)) errors.push(`${label} is missing a valid verification timestamp`);
     if (!isHttpUrl(price.sourceUrl)) errors.push(`${label} is missing its source URL`);
     if (price.compareAtAmount !== undefined && (!Number.isFinite(price.compareAtAmount) || price.compareAtAmount <= price.amount)) errors.push(`${label} comparison price must be greater than the current price`);
