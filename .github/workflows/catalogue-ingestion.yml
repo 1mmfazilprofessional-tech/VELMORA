@@ -1,0 +1,60 @@
+name: VELMORA verified catalogue ingestion
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Open Facts dataset
+        required: true
+        type: choice
+        options: [food, beauty, petfood, product]
+      query:
+        description: Product search phrase
+        required: true
+        type: string
+      department:
+        description: Required for Open Products Facts; exact merchandise department
+        required: false
+        type: string
+      limit:
+        description: Maximum source records to inspect (1–100)
+        required: true
+        default: "30"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  ingest-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/verified-multibrand-catalogue
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Ingest public Open Facts records
+        run: |
+          args=(--project "${{ inputs.project }}" --query "${{ inputs.query }}" --limit "${{ inputs.limit }}")
+          if [ -n "${{ inputs.department }}" ]; then args+=(--department "${{ inputs.department }}"); fi
+          node scripts/ingest-open-facts.mjs "${args[@]}"
+      - name: Validate complete catalogue and generate coverage
+        run: npm run catalogue:validate
+      - name: Run complete quality gate
+        run: npm run check
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
+      - name: Upload reviewed ingestion output
+        uses: actions/upload-artifact@v4
+        with:
+          name: velmora-catalogue-ingestion-${{ github.run_id }}
+          path: |
+            src/data/verified-products.json
+            reports/department-coverage.json
+          if-no-files-found: error
+          retention-days: 30
