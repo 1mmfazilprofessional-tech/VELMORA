@@ -76,18 +76,44 @@ export function normalizeSourceProduct(raw, project, fetchedAt, departmentOverri
 }
 
 function validRecord(product) {
-  if (!product || typeof product.id !== 'string' || !product.id || !product.title ||
-      !DEPARTMENTS.includes(product.department) || !product.source?.productUrl?.startsWith('https://') ||
-      !product.source?.externalId || !product.source?.fetchedAt ||
-      !Array.isArray(product.images) || product.images.length === 0 ||
-      product.images.some(image => !image.url?.startsWith('https://') || !image.license || !image.attribution) ||
-      !['in_stock','out_of_stock','preorder','unknown'].includes(product.availability) ||
+  const isoDate = value => typeof value === 'string' && Number.isFinite(Date.parse(value)) && /^\\d{4}-\\d{2}-\\d{2}T/.test(value);
+  const httpUrl = value => { try { return ['https:','http:'].includes(new URL(value).protocol); } catch { return false; } };
+  const currency = value => {
+    if (typeof value !== 'string' || !/^[A-Z]{3}$/.test(value)) return false;
+    try { new Intl.NumberFormat('en', { style: 'currency', currency: value }); return true; } catch { return false; }
+  };
+  if (!product || typeof product.id !== 'string' || !product.id.trim() ||
+      typeof product.title !== 'string' || !product.title.trim() ||
+      !DEPARTMENTS.includes(product.department) || !product.category) return false;
+  if (!product.source?.provider || !product.source.externalId ||
+      !httpUrl(product.source.productUrl) || !isoDate(product.source.fetchedAt) ||
+      (product.source.sourceUpdatedAt && !isoDate(product.source.sourceUpdatedAt))) return false;
+  if (!Array.isArray(product.images) || product.images.length === 0 ||
+      product.images.some(image => !httpUrl(image.url) || !image.alt || !image.license || !image.attribution)) return false;
+  if (!['in_stock','out_of_stock','preorder','unknown'].includes(product.availability) ||
       !Array.isArray(product.variants) || !Array.isArray(product.specifications)) return false;
-  if (product.price && (!Number.isFinite(product.price.amount) || product.price.amount < 0 ||
-      !/^[A-Z]{3}$/.test(product.price.currency) || !product.price.sourceUrl || !product.price.verifiedAt)) return false;
+  const priceValid = price => !price || (
+    Number.isFinite(price.amount) && price.amount >= 0 && currency(price.currency) &&
+    isoDate(price.verifiedAt) && httpUrl(price.sourceUrl) &&
+    (price.compareAtAmount === undefined || (Number.isFinite(price.compareAtAmount) && price.compareAtAmount > price.amount))
+  );
+  if (!priceValid(product.price)) return false;
+  if (product.rating && (!Number.isFinite(product.rating.value) || product.rating.value < 0 ||
+      product.rating.value > 5 || !Number.isInteger(product.rating.count) || product.rating.count < 0 ||
+      !product.rating.provider || !isoDate(product.rating.verifiedAt) || !httpUrl(product.rating.sourceUrl))) return false;
+  const variantIds = new Set();
+  for (const variant of product.variants) {
+    if (!variant.id || variantIds.has(variant.id) ||
+        !['in_stock','out_of_stock','preorder','unknown'].includes(variant.availability) ||
+        !priceValid(variant.price)) return false;
+    variantIds.add(variant.id);
+  }
+  for (const spec of product.specifications) {
+    if (!spec.key || !spec.label || spec.value === undefined || spec.value === null ||
+        !httpUrl(spec.sourceUrl) || !isoDate(spec.verifiedAt)) return false;
+  }
   return true;
 }
-
 export function validateDataset(products) {
   const ids = new Set(), gtins = new Set(), issues = [];
   for (const product of products) {
