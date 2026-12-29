@@ -55,6 +55,13 @@ describe('verified product data contract', () => {
     expect(validateCatalogProduct(invalid)).toContain('Rating is missing provider provenance');
   });
 
+  it('rejects unsupported currency codes and accepts INR', () => {
+    const invalid = { ...validProduct, price: { amount: 100, currency: 'ZZZ', verifiedAt: '2026-12-28T10:00:00.000Z', sourceUrl: validProduct.source.productUrl } };
+    expect(validateCatalogProduct(invalid)).toContain('Price must use a supported ISO 4217 currency code');
+    const valid = { ...validProduct, price: { ...invalid.price, currency: 'INR' } };
+    expect(validateCatalogProduct(valid)).toEqual([]);
+  });
+
   it('keeps the live catalogue empty until source and image rights are verified', () => { expect(buildCategoryCoverage(['Groceries'], []).map(item => item.verifiedProducts)).toEqual([0]); });
 
   it('filters verified records by text, department and brand and sorts sourced prices', () => {
