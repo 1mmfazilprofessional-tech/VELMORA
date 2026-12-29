@@ -62,7 +62,7 @@ export function validateShoppingRequest(input: unknown): ShoppingRequestResult {
       department: optional('department', 100),
       category: optional('category', 100),
       brand: optional('brand', 100),
-      budgetMax: raw.budgetMax as number | undefined,
+      budgetMax: raw.budgetMax as number | undefined ?? extractBudget(query),
       currency,
       preferences,
       compareIds,
