@@ -144,3 +144,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .detail-related-card>small{font-size:9px;color:#777}
 .detail-related-card:focus-visible{outline:2px solid #712f45;outline-offset:3px}
 @media(max-width:620px){.detail-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-related-card:last-child:nth-child(odd){display:none}}
+
+
+/* VELMORA grounded AI shopping assistant */
+.ai-live-section{align-items:flex-start}
+.ai-live-form{display:flex;gap:8px}
+.ai-live-form input{min-width:0;flex:1}
+.ai-live-form button:disabled{opacity:.55;cursor:not-allowed}
+.ai-live-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.ai-live-options label{display:flex;flex-direction:column;gap:6px;color:var(--muted,#777);font-size:10px;letter-spacing:.04em}
+.ai-live-options input{width:100%;min-width:0;border:1px solid #d7d2c9;background:#fff;padding:10px;color:#171b24;font:inherit;font-size:12px}
+.ai-live-options input:focus-visible,.ai-live-form input:focus-visible{outline:2px solid #712f45;outline-offset:2px}
+.ai-spinner{animation:velmora-ai-spin 1s linear infinite}
+@keyframes velmora-ai-spin{to{transform:rotate(360deg)}}
+.ai-status,.ai-error{font-size:12px;padding:10px 12px;margin-top:12px}
+.ai-status{background:#f2f0eb;color:#4d535d}
+.ai-error{background:#fff0ee;color:#8b2f2b}
+.ai-product-results{display:grid;gap:8px;margin-top:12px}
+.ai-product-results article{display:flex;flex-direction:column;gap:4px;border:1px solid #e1ddd5;background:#fff;padding:11px}
+.ai-product-results b{font-size:12px;color:#171b24}
+.ai-product-results small,.ai-product-results span{font-size:10px;color:#69707a}
+.ai-product-results a{font-size:10px;color:#712f45;text-decoration:underline}
+.ai-caveat{display:block;margin-top:7px;color:#707782;font-size:10px}
+.ai-proof{display:flex;align-items:center;gap:5px;margin-top:10px;color:#526b5b}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:640px){.ai-live-options{grid-template-columns:1fr}.ai-live-section{gap:22px}}
+@media(prefers-reduced-motion:reduce){.ai-spinner{animation:none}}
