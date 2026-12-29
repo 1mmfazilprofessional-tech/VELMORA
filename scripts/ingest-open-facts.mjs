@@ -30,8 +30,8 @@ export function inferDepartment(project, raw, override) {
   if (project === 'food') return 'Groceries';
   if (project === 'petfood') return 'Pet Supplies';
   const categories = [raw.categories ?? '', ...(raw.categories_tags ?? [])].join(' ').toLowerCase();
-  if (/skin|face.?care|body.?care/.test(categories)) return 'Skincare';
-  if (/hair|shampoo|conditioner/.test(categories)) return 'Haircare';
+  if (/skin|face.?care|body.?care|moisturi[sz]er|serum|sunscreen|cleanser/.test(categories)) return 'Skincare';
+  if (/hair|shampoo|conditioner|hair.?care/.test(categories)) return 'Haircare';
   if (/fragrance|perfume|eau-de/.test(categories)) return 'Fragrances';
   return 'Beauty';
 }
