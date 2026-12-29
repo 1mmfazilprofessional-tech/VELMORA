@@ -41,14 +41,17 @@ export function normalizeSourceProduct(raw, project, fetchedAt, departmentOverri
   if (!config || typeof raw?.code !== 'string' || !raw.code.trim() ||
       typeof raw?.product_name !== 'string' || !raw.product_name.trim()) return null;
   const image = raw.image_front_url || raw.selected_images?.front?.display?.en || raw.image_url;
-  if (typeof image !== 'string' || !image.startsWith('https://')) return null;
+  const imageUploader = raw.images?.front_en?.uploader || raw.images?.front?.uploader;
+  if (typeof image !== 'string' || !image.startsWith('https://') ||
+      typeof imageUploader !== 'string' || !imageUploader.trim()) return null;
   const department = inferDepartment(project, raw, departmentOverride);
   if (!department) return null;
   const productUrl = 'https://' + config.host + '/product/' + encodeURIComponent(raw.code);
   const sourceUpdatedAt = Number.isFinite(raw.last_modified_t) && raw.last_modified_t > 0
     ? new Date(raw.last_modified_t * 1000).toISOString() : undefined;
-  const category = String(raw.categories ?? raw.categories_tags?.[0]?.replace(/^en:/, '').replace(/-/g, ' ') ?? department)
-    .split(',')[0].trim() || department;
+  const category = String(raw.categories ?? raw.categories_tags?.[0]?.replace(/^en:/, '').replace(/-/g, ' ') ?? '')
+    .split(',')[0].trim();
+  if (!category) return null;
   const specifications = [];
   if (typeof raw.quantity === 'string' && raw.quantity.trim()) {
     specifications.push({ key: 'quantity', label: 'Pack quantity', value: raw.quantity.trim(), sourceUrl: productUrl, verifiedAt: fetchedAt });
