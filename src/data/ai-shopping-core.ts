@@ -71,8 +71,18 @@ export function validateShoppingRequest(input: unknown): ShoppingRequestResult {
   };
 }
 
+function extractBudget(query: string): number | undefined {
+  const match = query.match(/(?:under|below|within|up\s+to|less\s+than|budget(?:\s+of)?)\s*(?:₹|rs\.?\s*)?([\d,]+(?:\.\d+)?)/i)
+    ?? query.match(/(?:₹|rs\.?\s*)([\d,]+(?:\.\d+)?)/i);
+  if (!match) return undefined;
+  const amount = Number(match[1].replace(/,/g, ''));
+  return Number.isFinite(amount) && amount >= 0 && amount <= 100000000 ? amount : undefined;
+}
+
 function terms(value: string): string[] {
-  return value.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word.length > 1);
+  const withoutBudget = value.replace(/(?:under|below|within|up\s+to|less\s+than|budget(?:\s+of)?)\s*(?:₹|rs\.?\s*)?[\d,]+(?:\.\d+)?/gi, ' ')
+    .replace(/(?:₹|rs\.?\s*)[\d,]+(?:\.\d+)?/gi, ' ');
+  return withoutBudget.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word.length > 1);
 }
 
 /** Retrieves only supplied verified records. It never creates or enriches product facts. */
