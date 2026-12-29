@@ -9,8 +9,10 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
-    "check": "npm run typecheck:api && npm run test && npm run build",
-    "typecheck:api": "tsc --noEmit -p tsconfig.api.json"
+    "check": "npm run typecheck:api && npm run test && npm run catalogue:report && npm run build",
+    "typecheck:api": "tsc --noEmit -p tsconfig.api.json",
+    "catalogue:ingest": "node scripts/ingest-open-facts.mjs",
+    "catalogue:report": "node scripts/report-catalogue.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
