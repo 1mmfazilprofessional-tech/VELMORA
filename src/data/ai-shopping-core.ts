@@ -79,6 +79,14 @@ function extractBudget(query: string): number | undefined {
   return Number.isFinite(amount) && amount >= 0 && amount <= 100000000 ? amount : undefined;
 }
 
+function extractBudget(query: string): number | undefined {
+  const match = query.match(/(?:under|below|within|up\\s+to|less\\s+than|budget(?:\\s+of)?)\\s*(?:₹|rs\\.?\\s*)?([\\d,]+(?:\\.\\d+)?)/i)
+    ?? query.match(/(?:₹|rs\\.?\\s*)([\\d,]+(?:\\.\\d+)?)/i);
+  if (!match) return undefined;
+  const amount = Number(match[1].replace(/,/g, ''));
+  return Number.isFinite(amount) && amount >= 0 && amount <= 100000000 ? amount : undefined;
+}
+
 function terms(value: string): string[] {
   const withoutBudget = value.replace(/(?:under|below|within|up\s+to|less\s+than|budget(?:\s+of)?)\s*(?:₹|rs\.?\s*)?[\d,]+(?:\.\d+)?/gi, ' ')
     .replace(/(?:₹|rs\.?\s*)[\d,]+(?:\.\d+)?/gi, ' ');
