@@ -36,8 +36,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install locked dependencies
-        run: npm ci --no-audit --no-fund
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
       - name: Ingest public Open Facts records
         run: |
           args=(--project "${{ inputs.project }}" --query "${{ inputs.query }}" --limit "${{ inputs.limit }}")
