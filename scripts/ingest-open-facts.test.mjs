@@ -39,7 +39,8 @@ describe('Open Facts ingestion normalization', () => {
     });
     expect(product.price).toBeUndefined();
     expect(product.rating).toBeUndefined();
-    expect(product.images[0].license).toContain('CC BY-SA');\n    expect(product.images[0].attribution).toContain('community-contributor');
+    expect(product.images[0].license).toContain('CC BY-SA');
+    expect(product.images[0].attribution).toContain('community-contributor');
     expect(product.specifications[0]).toMatchObject({ key: 'quantity', value: '350 g' });
   });
 
