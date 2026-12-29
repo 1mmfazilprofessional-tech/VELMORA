@@ -131,3 +131,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1050px){.verified-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.verified-controls>label{grid-column:span 3}}
 @media(max-width:640px){.verified-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.verified-controls>label{grid-column:span 2}.verified-controls select{font-size:11px;padding:10px 7px}.verified-comparison{padding:14px}.verified-comparison-heading{align-items:flex-start}.verified-comparison-heading h3{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.verified-controls *,.verified-comparison *{scroll-behavior:auto;transition:none!important}}
+
+
+/* Product detail related discovery */
+.detail-related{margin:24px 0 8px;padding-top:18px;border-top:1px solid #e3dfd7}
+.detail-related-head h3{font:500 23px 'Playfair Display',serif;margin:7px 0 14px;color:#171b24}
+.detail-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.detail-related-card{display:flex;flex-direction:column;gap:5px;min-width:0;text-align:left;border:1px solid #e2ded6;background:#fff;padding:8px;color:#171b24;cursor:pointer}
+.detail-related-card img{width:100%;aspect-ratio:1.25;object-fit:cover;background:#eeeae3}
+.detail-related-card>span{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#777}
+.detail-related-card>b{font-size:11px;line-height:1.35}
+.detail-related-card>small{font-size:9px;color:#777}
+.detail-related-card:focus-visible{outline:2px solid #712f45;outline-offset:3px}
+@media(max-width:620px){.detail-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-related-card:last-child:nth-child(odd){display:none}}
