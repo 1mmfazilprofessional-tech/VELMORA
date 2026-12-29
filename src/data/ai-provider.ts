@@ -36,7 +36,7 @@ export function createOpenAICompatibleProvider(
   if (endpoint.protocol !== 'https:' || !config.apiKey.trim() || !config.model.trim()) {
     throw new AIProviderError('AI provider requires an HTTPS endpoint, API key and model.', 'configuration');
   }
-  endpoint.pathname = endpoint.pathname.replace(/\/$/, '') + '/chat/completions';
+  endpoint.pathname = endpoint.pathname.replace(/\/$/, '').replace(/\/chat\/completions$/, '') + '/chat/completions';
   endpoint.search = '';
   endpoint.hash = '';
 
