@@ -35,13 +35,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Ingest public Open Facts records
+        env:
+          PROJECT: ${{ inputs.project }}
+          SEARCH_QUERY: ${{ inputs.query }}
+          DEPARTMENT: ${{ inputs.department }}
+          LIMIT: ${{ inputs.limit }}
         run: |
-          args=(--project "${{ inputs.project }}" --query "${{ inputs.query }}" --limit "${{ inputs.limit }}")
-          if [ -n "${{ inputs.department }}" ]; then args+=(--department "${{ inputs.department }}"); fi
+          args=(--project "$PROJECT" --query "$SEARCH_QUERY" --limit "$LIMIT")
+          if [ -n "$DEPARTMENT" ]; then args+=(--department "$DEPARTMENT"); fi
           node scripts/ingest-open-facts.mjs "${args[@]}"
       - name: Validate complete catalogue and generate coverage
         run: npm run catalogue:validate
