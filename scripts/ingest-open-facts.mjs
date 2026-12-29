@@ -185,12 +185,10 @@ async function main() {
   const merged = [...byId.values()].sort((a,b) => a.department.localeCompare(b.department) || a.title.localeCompare(b.title));
   const validation = validateDataset(merged);
   if (!validation.valid) throw new Error('Dataset validation failed: ' + JSON.stringify(validation.issues));
-  await writeFile(dataPath, JSON.stringify(merged, null, 2) + '
-');
+  await writeFile(dataPath, JSON.stringify(merged, null, 2) + '\\n');
   const report = coverageReport(merged);
   await mkdir(resolve(ROOT, 'reports'), { recursive: true });
-  await writeFile(resolve(ROOT, 'reports/department-coverage.json'), JSON.stringify(report, null, 2) + '
-');
+  await writeFile(resolve(ROOT, 'reports/department-coverage.json'), JSON.stringify(report, null, 2) + '\\n');
   console.log(JSON.stringify({ source: configSummary(project), query, fetched: raw.length, accepted: incoming.length, total: merged.length, populatedDepartments: report.populatedDepartments, emptyDepartments: report.emptyDepartments, report: 'reports/department-coverage.json' }, null, 2));
 }
 function configSummary(project) { return { provider: PROJECTS[project].provider, license: SOURCE_LICENSE, images: IMAGE_LICENSE }; }
