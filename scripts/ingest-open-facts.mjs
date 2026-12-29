@@ -17,7 +17,7 @@ const DEPARTMENTS = [
   "Fitness","Sports","Outdoor Equipment","Travel","Luggage","Automotive Accessories","Books","Stationery","Educational Products","Toys",
   "Pet Supplies","Groceries","Household Essentials","Cleaning Products","Office Supplies",
 ];
-const IMAGE_LICENSE = 'Creative Commons Attribution-ShareAlike (CC BY-SA)';
+const IMAGE_LICENSE = 'Creative Commons Attribution-ShareAlike (CC BY-SA; source-declared; verify applicable version and third-party rights)';
 const SOURCE_LICENSE = 'Open Database License (ODbL); individual database contents under Database Contents License (DbCL)';
 const USER_AGENT = 'VELMORA-CatalogueIngestion/1.0 (https://github.com/1mmfazilprofessional-tech/VELMORA)';
 
@@ -67,7 +67,7 @@ export function normalizeSourceProduct(raw, project, fetchedAt, departmentOverri
     },
     images: [{
       url: image, alt: raw.product_name.trim() + ' product image',
-      license: IMAGE_LICENSE, attribution: 'Open Facts community contributors', sourceUrl: productUrl,
+      license: IMAGE_LICENSE, attribution: 'Photo contributor: ' + imageUploader, sourceUrl: productUrl,
     }],
     availability: 'unknown',
     variants: [],
@@ -155,7 +155,7 @@ async function searchProject(project, query, limit) {
   const url = new URL('https://' + config.host + '/cgi/search.pl');
   url.search = new URLSearchParams({
     action: 'process', json: '1', search_terms: query, page_size: String(limit),
-    fields: 'code,product_name,brands,categories,categories_tags,quantity,last_modified_t,image_front_url,selected_images',
+    fields: 'code,product_name,brands,categories,categories_tags,quantity,last_modified_t,image_front_url,selected_images,images',
   }).toString();
   const response = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': USER_AGENT } });
   if (!response.ok) throw new Error(project + ' source returned HTTP ' + response.status);
@@ -177,19 +177,48 @@ async function main() {
   if (project === 'product' && !override) throw new Error('Open Products Facts requires an explicit --department mapping. Review category and department before ingestion.');
   const fetchedAt = new Date().toISOString();
   const raw = await searchProject(project, query.trim(), limit);
-  const incoming = raw.map(item => normalizeSourceProduct(item, project, fetchedAt, override)).filter(Boolean);
+  const rejectionReasons = {};
+  const incoming = [];
+  for (const item of raw) {
+    const product = normalizeSourceProduct(item, project, fetchedAt, override);
+    const reasons = [];
+    if (!product) {
+      if (!item?.code || !/^\\d{8,14}$/.test(String(item.code))) reasons.push('invalid_or_missing_gtin');
+      if (!item?.product_name?.trim()) reasons.push('missing_product_name');
+      if (!item?.categories?.trim() && !item?.categories_tags?.length) reasons.push('missing_category');
+      if (!item?.images?.front_en?.uploader && !item?.images?.front?.uploader) reasons.push('missing_image_contributor');
+      if (!(item?.image_front_url || item?.selected_images?.front?.display?.en || item?.image_url)?.startsWith?.('https://')) reasons.push('missing_or_unsafe_image_url');
+      if (!reasons.length) reasons.push('unsupported_or_incomplete_source_record');
+    } else if (!validRecord(product)) reasons.push('normalized_record_failed_validation');
+    if (reasons.length) {
+      for (const reason of reasons) rejectionReasons[reason] = (rejectionReasons[reason] ?? 0) + 1;
+    } else incoming.push(product);
+  }
   const dataPath = resolve(ROOT, 'src/data/verified-products.json');
   const previous = JSON.parse(await readFile(dataPath, 'utf8'));
   const byId = new Map(previous.map(product => [product.id, product]));
-  for (const product of incoming) if (validRecord(product)) byId.set(product.id, product);
+  let updated = 0, inserted = 0;
+  for (const product of incoming) {
+    if (byId.has(product.id)) updated++;
+    else inserted++;
+    byId.set(product.id, product);
+  }
   const merged = [...byId.values()].sort((a,b) => a.department.localeCompare(b.department) || a.title.localeCompare(b.title));
   const validation = validateDataset(merged);
   if (!validation.valid) throw new Error('Dataset validation failed: ' + JSON.stringify(validation.issues));
   await writeFile(dataPath, JSON.stringify(merged, null, 2) + '\\n');
   const report = coverageReport(merged);
+  report.ingestion = {
+    source: configSummary(project), query, fetched: raw.length, accepted: incoming.length,
+    rejected: raw.length - incoming.length, inserted, updated, rejectionReasons,
+    missingPriceRecords: merged.filter(product => !product.price).length,
+    unknownAvailabilityRecords: merged.filter(product => product.availability === 'unknown').length,
+    missingBrandRecords: merged.filter(product => !product.brand).length,
+    missingSourceUpdateTimestampRecords: merged.filter(product => !product.source.sourceUpdatedAt).length,
+  };
   await mkdir(resolve(ROOT, 'reports'), { recursive: true });
   await writeFile(resolve(ROOT, 'reports/department-coverage.json'), JSON.stringify(report, null, 2) + '\\n');
-  console.log(JSON.stringify({ source: configSummary(project), query, fetched: raw.length, accepted: incoming.length, total: merged.length, populatedDepartments: report.populatedDepartments, emptyDepartments: report.emptyDepartments, report: 'reports/department-coverage.json' }, null, 2));
+  console.log(JSON.stringify({ ...report.ingestion, total: merged.length, populatedDepartments: report.populatedDepartments, emptyDepartments: report.emptyDepartments, report: 'reports/department-coverage.json' }, null, 2));
 }
 function configSummary(project) { return { provider: PROJECTS[project].provider, license: SOURCE_LICENSE, images: IMAGE_LICENSE }; }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
