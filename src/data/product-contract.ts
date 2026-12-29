@@ -92,7 +92,10 @@ const isHttpUrl = (value: string) => {
 
 const isIsoDate = (value: string) => Number.isFinite(Date.parse(value)) && /^\d{4}-\d{2}-\d{2}T/.test(value);
 
-const supportedCurrencies = new Set(Intl.supportedValuesOf('currency'));
+const currencyValues = (Intl as typeof Intl & { supportedValuesOf?: (key: 'currency') => string[] }).supportedValuesOf;
+const supportedCurrencies = new Set(currencyValues ? currencyValues('currency') : [
+  'AED','AUD','BDT','CAD','CHF','CNY','EUR','GBP','HKD','IDR','INR','JPY','KRW','LKR','MYR','NPR','NZD','PHP','PKR','SAR','SGD','THB','USD','VND','ZAR',
+]);
 const isSupportedCurrency = (value: string) =>
   /^[A-Z]{3}$/.test(value) && supportedCurrencies.has(value);
 
