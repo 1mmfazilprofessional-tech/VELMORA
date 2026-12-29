@@ -1,0 +1,459 @@
+{
+  "generatedAt": "2026-12-29T00:00:00.000Z",
+  "totalDepartments": 45,
+  "populatedDepartments": 0,
+  "emptyDepartments": 45,
+  "totalVerifiedProducts": 0,
+  "departments": [
+    {
+      "department": "Men's Fashion",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Women's Fashion",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Kids' Fashion",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Baby Products",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Footwear",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Watches",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Jewellery",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Handbags",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Fashion Accessories",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Smartphones",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Tablets",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Laptops",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Desktop Computers",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Computer Accessories",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Gaming",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Headphones",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Speakers",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Cameras",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Smart Home",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Televisions",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Home Appliances",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Kitchen Appliances",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Furniture",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Home Decor",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Lighting",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Kitchen and Dining",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Beauty",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Skincare",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Haircare",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Fragrances",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Fitness",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Sports",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Outdoor Equipment",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Travel",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Luggage",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Automotive Accessories",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Books",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Stationery",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Educational Products",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Toys",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Pet Supplies",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Groceries",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Household Essentials",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Cleaning Products",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    },
+    {
+      "department": "Office Supplies",
+      "verifiedProducts": 0,
+      "distinctBrands": 0,
+      "pricedProducts": 0,
+      "ratedProducts": 0,
+      "unknownAvailability": 0,
+      "sourceProviders": [],
+      "completeness": "empty"
+    }
+  ]
+}
