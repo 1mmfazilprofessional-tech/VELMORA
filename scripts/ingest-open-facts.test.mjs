@@ -9,7 +9,8 @@ const raw = {
   categories: 'Spreads, Chocolate spreads',
   quantity: '350 g',
   last_modified_t: 1798452000,
-  image_front_url: 'https://images.openfoodfacts.org/images/products/301/762/401/0701/front_en.400.jpg',\n  images: { front_en: { uploader: 'community-contributor' } },
+  image_front_url: 'https://images.openfoodfacts.org/images/products/301/762/401/0701/front_en.400.jpg',
+  images: { front_en: { uploader: 'community-contributor' } },
 };
 
 describe('Open Facts ingestion normalization', () => {
