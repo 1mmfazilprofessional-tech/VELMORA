@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECTS = {
@@ -166,4 +166,4 @@ async function main() {
   console.log(JSON.stringify({ source: configSummary(project), query, fetched: raw.length, accepted: incoming.length, total: merged.length, populatedDepartments: report.populatedDepartments, emptyDepartments: report.emptyDepartments, report: 'reports/department-coverage.json' }, null, 2));
 }
 function configSummary(project) { return { provider: PROJECTS[project].provider, license: SOURCE_LICENSE, images: IMAGE_LICENSE }; }
-main().catch(error => { console.error('Catalogue ingestion failed:', error.message); process.exitCode = 1; });
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {\n  main().catch(error => { console.error('Catalogue ingestion failed:', error.message); process.exitCode = 1; });\n}
