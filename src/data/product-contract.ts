@@ -92,11 +92,9 @@ const isHttpUrl = (value: string) => {
 
 const isIsoDate = (value: string) => Number.isFinite(Date.parse(value)) && /^\d{4}-\d{2}-\d{2}T/.test(value);
 
-const isSupportedCurrency = (value: string) => {
-  if (!/^[A-Z]{3}$/.test(value)) return false;
-  try { new Intl.NumberFormat('en', { style: 'currency', currency: value }); return true; }
-  catch { return false; }
-};
+const supportedCurrencies = new Set(Intl.supportedValuesOf('currency'));
+const isSupportedCurrency = (value: string) =>
+  /^[A-Z]{3}$/.test(value) && supportedCurrencies.has(value);
 
 
 export function validateCatalogProduct(value: unknown): string[] {
