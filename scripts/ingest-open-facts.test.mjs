@@ -9,7 +9,7 @@ const raw = {
   categories: 'Spreads, Chocolate spreads',
   quantity: '350 g',
   last_modified_t: 1798452000,
-  image_front_url: 'https://images.openfoodfacts.org/images/products/301/762/401/0701/front_en.400.jpg',
+  image_front_url: 'https://images.openfoodfacts.org/images/products/301/762/401/0701/front_en.400.jpg',\n  images: { front_en: { uploader: 'community-contributor' } },
 };
 
 describe('Open Facts ingestion normalization', () => {
@@ -38,14 +38,14 @@ describe('Open Facts ingestion normalization', () => {
     });
     expect(product.price).toBeUndefined();
     expect(product.rating).toBeUndefined();
-    expect(product.images[0].license).toContain('CC BY-SA');
+    expect(product.images[0].license).toContain('CC BY-SA');\n    expect(product.images[0].attribution).toContain('community-contributor');
     expect(product.specifications[0]).toMatchObject({ key: 'quantity', value: '350 g' });
   });
 
   it('rejects products without genuine identity, image or supported project', () => {
     expect(normalizeSourceProduct({ ...raw, code: '' }, 'food', fetchedAt)).toBeNull();
     expect(normalizeSourceProduct({ ...raw, image_front_url: 'http://not-secure.example/image.jpg' }, 'food', fetchedAt)).toBeNull();
-    expect(normalizeSourceProduct(raw, 'unknown', fetchedAt)).toBeNull();
+    expect(normalizeSourceProduct(raw, 'unknown', fetchedAt)).toBeNull();\n    expect(normalizeSourceProduct({ ...raw, images: {} }, 'food', fetchedAt)).toBeNull();\n    expect(normalizeSourceProduct({ ...raw, categories: '', categories_tags: [] }, 'food', fetchedAt)).toBeNull();
   });
 });
 
