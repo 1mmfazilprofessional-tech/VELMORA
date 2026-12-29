@@ -76,7 +76,7 @@ export function normalizeSourceProduct(raw, project, fetchedAt, departmentOverri
 }
 
 function validRecord(product) {
-  const isoDate = value => typeof value === 'string' && Number.isFinite(Date.parse(value)) && /^\\d{4}-\\d{2}-\\d{2}T/.test(value);
+  const isoDate = value => typeof value === 'string' && Number.isFinite(Date.parse(value)) && /^\d{4}-\d{2}-\d{2}T/.test(value);
   const httpUrl = value => { try { return ['https:','http:'].includes(new URL(value).protocol); } catch { return false; } };
   const currency = value => {
     if (typeof value !== 'string' || !/^[A-Z]{3}$/.test(value)) return false;
