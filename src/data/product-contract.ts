@@ -17,6 +17,7 @@ export interface ProductSource {
   externalId: string;
   productUrl: string;
   fetchedAt: string;
+  sourceUpdatedAt?: string;
   sourceLicense?: string;
   attribution?: string;
 }
@@ -102,6 +103,7 @@ export function validateCatalogProduct(value: unknown): string[] {
   if (!product.source?.provider || typeof product.source.externalId !== 'string' || !product.source.externalId.trim()) errors.push('Missing source provider or external product id');
   if (typeof product.source?.productUrl !== 'string' || !isHttpUrl(product.source.productUrl)) errors.push('Missing valid original product URL');
   if (typeof product.source?.fetchedAt !== 'string' || !isIsoDate(product.source.fetchedAt)) errors.push('Missing ISO source fetch timestamp');
+  if (product.source?.sourceUpdatedAt !== undefined && !isIsoDate(product.source.sourceUpdatedAt)) errors.push('Source update timestamp must be ISO formatted');
 
   if (!Array.isArray(product.images) || product.images.length === 0) errors.push('At least one sourced product image is required');
   else product.images.forEach((image, index) => {
