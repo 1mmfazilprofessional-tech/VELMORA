@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
-    "check": "npm run test && npm run build"
+    "check": "npm run typecheck:api && npm run test && npm run build",
+    "typecheck:api": "tsc --noEmit -p tsconfig.api.json"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
@@ -24,6 +25,7 @@
     "@types/react-dom": "^18.3.5",
     "typescript": "^5.7.2",
     "vitest": "^4.1.12",
-    "@types/three": "^0.172.0"
+    "@types/three": "^0.172.0",
+    "@types/node": "^22.19.0"
   }
 }
