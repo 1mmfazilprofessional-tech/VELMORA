@@ -142,7 +142,7 @@ export function buildProductComparison(
       if (key === 'brand') return { productId: product.id, title: product.title, brand: product.brand ?? 'Not supplied', value: product.brand ?? 'Not supplied' };
       if (key === 'price') return { productId: product.id, title: product.title, brand: product.brand ?? 'Not supplied', value: product.price ? `${product.price.amount} ${product.price.currency}` : 'Price not supplied', sourceUrl: product.price?.sourceUrl, verifiedAt: product.price?.verifiedAt };
       if (key === 'rating') return { productId: product.id, title: product.title, brand: product.brand ?? 'Not supplied', value: product.rating ? `${product.rating.value}/5 (${product.rating.count})` : 'Rating not supplied', sourceUrl: product.rating?.sourceUrl, verifiedAt: product.rating?.verifiedAt };
-      if (key === 'availability') return { productId: product.id, title: product.title, brand: product.brand ?? 'Not supplied', value: product.availability.replaceAll('_', ' ') };
+      if (key === 'availability') return { productId: product.id, title: product.title, brand: product.brand ?? 'Not supplied', value: product.availability.replace(/_/g, ' ') };
       if (key === 'variant-count') return { productId: product.id, title: product.title, brand: product.brand ?? 'Not supplied', value: String(product.variants.length) };
       return { productId: product.id, title: product.title, brand: product.brand ?? 'Not supplied', value: spec ? `${spec.value}${spec.unit ? ` ${spec.unit}` : ''}` : 'Not supplied', sourceUrl: spec?.sourceUrl, verifiedAt: spec?.verifiedAt };
     }),
